@@ -4,10 +4,10 @@
       "user_id": "971772264016146542",
       "guild_id": "1518195207110135858",
       "username": "dolljno",
-      "points": 2005,
-      "wins": 16,
+      "points": 2017,
+      "wins": 25,
       "losses": 1,
-      "games_played": 17,
+      "games_played": 26,
       "daily_claimed": 0,
       "last_daily": null,
       "created_at": "2026-06-21T10:38:17.730Z"
@@ -23,6 +23,18 @@
       "daily_claimed": 0,
       "last_daily": null,
       "created_at": "2026-06-21T11:31:36.852Z"
+    },
+    "1400318936125276280:1518195207110135858": {
+      "user_id": "1400318936125276280",
+      "guild_id": "1518195207110135858",
+      "username": "onlydanaaa",
+      "points": 101,
+      "wins": 1,
+      "losses": 2,
+      "games_played": 3,
+      "daily_claimed": 0,
+      "last_daily": null,
+      "created_at": "2026-06-22T07:34:03.120Z"
     }
   },
   "transactions": [
@@ -186,6 +198,83 @@
       "amount": 1,
       "reason": "اسرع - win",
       "created_at": "2026-06-22T02:28:36.008Z"
+    },
+    {
+      "user_id": "971772264016146542",
+      "guild_id": "1518195207110135858",
+      "amount": 1,
+      "reason": "اسرع - win",
+      "created_at": "2026-06-22T07:12:13.542Z"
+    },
+    {
+      "user_id": "971772264016146542",
+      "guild_id": "1518195207110135858",
+      "amount": 1,
+      "reason": "اعكس - win",
+      "created_at": "2026-06-22T07:29:00.723Z"
+    },
+    {
+      "user_id": "971772264016146542",
+      "guild_id": "1518195207110135858",
+      "amount": 1,
+      "reason": "اكشف - win",
+      "created_at": "2026-06-22T07:29:19.245Z"
+    },
+    {
+      "user_id": "971772264016146542",
+      "guild_id": "1518195207110135858",
+      "amount": 1,
+      "reason": "اسرع - win",
+      "created_at": "2026-06-22T07:29:33.893Z"
+    },
+    {
+      "user_id": "971772264016146542",
+      "guild_id": "1518195207110135858",
+      "amount": 1,
+      "reason": "اسرع - win",
+      "created_at": "2026-06-22T07:29:38.641Z"
+    },
+    {
+      "user_id": "971772264016146542",
+      "guild_id": "1518195207110135858",
+      "amount": 1,
+      "reason": "اسرع - win",
+      "created_at": "2026-06-22T07:29:46.987Z"
+    },
+    {
+      "user_id": "971772264016146542",
+      "guild_id": "1518195207110135858",
+      "amount": 3,
+      "reason": "",
+      "created_at": "2026-06-22T07:34:52.965Z"
+    },
+    {
+      "user_id": "971772264016146542",
+      "guild_id": "1518195207110135858",
+      "amount": 1,
+      "reason": "اسرع - win",
+      "created_at": "2026-06-22T07:35:33.768Z"
+    },
+    {
+      "user_id": "1400318936125276280",
+      "guild_id": "1518195207110135858",
+      "amount": 1,
+      "reason": "اسرع - win",
+      "created_at": "2026-06-22T07:35:41.771Z"
+    },
+    {
+      "user_id": "971772264016146542",
+      "guild_id": "1518195207110135858",
+      "amount": 1,
+      "reason": "XO - win",
+      "created_at": "2026-06-22T07:39:00.503Z"
+    },
+    {
+      "user_id": "971772264016146542",
+      "guild_id": "1518195207110135858",
+      "amount": 1,
+      "reason": "حجرة ورقة مقص - win",
+      "created_at": "2026-06-22T07:40:13.458Z"
     }
   ],
   "game_history": [
@@ -340,6 +429,102 @@
       "result": "win",
       "points_change": 1,
       "created_at": "2026-06-22T02:28:36.007Z"
+    },
+    {
+      "user_id": "971772264016146542",
+      "guild_id": "1518195207110135858",
+      "game": "اسرع",
+      "result": "win",
+      "points_change": 1,
+      "created_at": "2026-06-22T07:12:13.449Z"
+    },
+    {
+      "user_id": "971772264016146542",
+      "guild_id": "1518195207110135858",
+      "game": "اعكس",
+      "result": "win",
+      "points_change": 1,
+      "created_at": "2026-06-22T07:29:00.712Z"
+    },
+    {
+      "user_id": "971772264016146542",
+      "guild_id": "1518195207110135858",
+      "game": "اكشف",
+      "result": "win",
+      "points_change": 1,
+      "created_at": "2026-06-22T07:29:19.245Z"
+    },
+    {
+      "user_id": "971772264016146542",
+      "guild_id": "1518195207110135858",
+      "game": "اسرع",
+      "result": "win",
+      "points_change": 1,
+      "created_at": "2026-06-22T07:29:33.889Z"
+    },
+    {
+      "user_id": "971772264016146542",
+      "guild_id": "1518195207110135858",
+      "game": "اسرع",
+      "result": "win",
+      "points_change": 1,
+      "created_at": "2026-06-22T07:29:38.640Z"
+    },
+    {
+      "user_id": "971772264016146542",
+      "guild_id": "1518195207110135858",
+      "game": "اسرع",
+      "result": "win",
+      "points_change": 1,
+      "created_at": "2026-06-22T07:29:46.986Z"
+    },
+    {
+      "user_id": "971772264016146542",
+      "guild_id": "1518195207110135858",
+      "game": "اسرع",
+      "result": "win",
+      "points_change": 1,
+      "created_at": "2026-06-22T07:35:33.768Z"
+    },
+    {
+      "user_id": "1400318936125276280",
+      "guild_id": "1518195207110135858",
+      "game": "اسرع",
+      "result": "win",
+      "points_change": 1,
+      "created_at": "2026-06-22T07:35:41.771Z"
+    },
+    {
+      "user_id": "1400318936125276280",
+      "guild_id": "1518195207110135858",
+      "game": "XO",
+      "result": "loss",
+      "points_change": 0,
+      "created_at": "2026-06-22T07:38:59.002Z"
+    },
+    {
+      "user_id": "971772264016146542",
+      "guild_id": "1518195207110135858",
+      "game": "XO",
+      "result": "win",
+      "points_change": 1,
+      "created_at": "2026-06-22T07:39:00.502Z"
+    },
+    {
+      "user_id": "1400318936125276280",
+      "guild_id": "1518195207110135858",
+      "game": "حجرة ورقة مقص",
+      "result": "loss",
+      "points_change": 0,
+      "created_at": "2026-06-22T07:40:10.934Z"
+    },
+    {
+      "user_id": "971772264016146542",
+      "guild_id": "1518195207110135858",
+      "game": "حجرة ورقة مقص",
+      "result": "win",
+      "points_change": 1,
+      "created_at": "2026-06-22T07:40:13.458Z"
     }
   ]
 }

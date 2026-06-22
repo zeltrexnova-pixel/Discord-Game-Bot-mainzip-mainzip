@@ -10,9 +10,11 @@ const DB_FILE = join(DATA_DIR, 'bot.json');
 function loadDb() {
   if (!existsSync(DATA_DIR)) mkdirSync(DATA_DIR, { recursive: true });
   if (!existsSync(DB_FILE)) {
-    writeFileSync(DB_FILE, JSON.stringify({ users: {}, transactions: [], game_history: [] }, null, 2));
+    writeFileSync(DB_FILE, JSON.stringify({ users: {}, transactions: [], game_history: [], prisoners: {} }, null, 2));
   }
-  return JSON.parse(readFileSync(DB_FILE, 'utf-8'));
+  const db = JSON.parse(readFileSync(DB_FILE, 'utf-8'));
+  if (!db.prisoners) db.prisoners = {};
+  return db;
 }
 
 function saveDb(db) {
@@ -63,7 +65,6 @@ export function addPoints(userId, guildId, amount, reason = '') {
   const freshDb = loadDb();
   freshDb.users[key].points = (freshDb.users[key].points || 0) + amount;
   freshDb.transactions.push({ user_id: userId, guild_id: guildId, amount, reason, created_at: new Date().toISOString() });
-  // Keep last 1000 transactions
   if (freshDb.transactions.length > 1000) freshDb.transactions = freshDb.transactions.slice(-1000);
   saveDb(freshDb);
   return freshDb.users[key];
@@ -84,11 +85,8 @@ export function recordGameResult(userId, guildId, game, result, pointsChange) {
   const key = userKey(userId, guildId);
   if (!db.users[key]) ensureUser(userId, guildId, null);
   const freshDb = loadDb();
-  if (result === 'win') {
-    freshDb.users[key].wins = (freshDb.users[key].wins || 0) + 1;
-  } else if (result === 'loss') {
-    freshDb.users[key].losses = (freshDb.users[key].losses || 0) + 1;
-  }
+  if (result === 'win') freshDb.users[key].wins = (freshDb.users[key].wins || 0) + 1;
+  else if (result === 'loss') freshDb.users[key].losses = (freshDb.users[key].losses || 0) + 1;
   freshDb.users[key].games_played = (freshDb.users[key].games_played || 0) + 1;
   freshDb.game_history.push({ user_id: userId, guild_id: guildId, game, result, points_change: pointsChange, created_at: new Date().toISOString() });
   if (freshDb.game_history.length > 2000) freshDb.game_history = freshDb.game_history.slice(-2000);
@@ -136,4 +134,27 @@ export function updateUserField(userId, guildId, fields) {
   Object.assign(freshDb.users[key], fields);
   saveDb(freshDb);
   return freshDb.users[key];
+}
+
+// ── Prisoner functions ────────────────────────────────────────────────────────
+export function savePrisoner(userId, guildId, roles) {
+  const db = loadDb();
+  db.prisoners[userKey(userId, guildId)] = {
+    user_id: userId,
+    guild_id: guildId,
+    roles,
+    jailed_at: new Date().toISOString(),
+  };
+  saveDb(db);
+}
+
+export function getPrisoner(userId, guildId) {
+  const db = loadDb();
+  return db.prisoners[userKey(userId, guildId)] || null;
+}
+
+export function removePrisoner(userId, guildId) {
+  const db = loadDb();
+  delete db.prisoners[userKey(userId, guildId)];
+  saveDb(db);
 }

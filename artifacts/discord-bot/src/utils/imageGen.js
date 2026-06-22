@@ -50,14 +50,14 @@ export async function generateSpinningWheelGif(players, winnerIdx) {
   const finalRotAngle = Math.PI / 2 - winnerOffset;
   const totalRotation = 8 * 2 * Math.PI; // 8 full spins
 
-  const FRAMES = 80;
+  const FRAMES = 48;
   const frameDelays = [];
   const frameAngles = [];
   for (let f = 0; f < FRAMES; f++) {
     const t    = f / (FRAMES - 1);
-    const ease = 1 - Math.pow(1 - t, 3.5);
+    const ease = 1 - Math.pow(1 - t, 3.2);
     frameAngles.push(finalRotAngle - totalRotation + ease * totalRotation);
-    frameDelays.push(Math.round(12 + Math.pow(t, 1.8) * 200));
+    frameDelays.push(Math.round(10 + Math.pow(t, 1.6) * 130));
   }
   const totalDurationMs = frameDelays.reduce((a, b) => a + b, 0);
 

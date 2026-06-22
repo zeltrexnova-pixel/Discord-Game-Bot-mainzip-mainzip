@@ -125,7 +125,7 @@ async function spinWheelAndReveal(channel, players, winnerIdx) {
     files: [new AttachmentBuilder(Buffer.from(gifBuf), { name: 'wheel_spin.gif' })],
   });
 
-  await sleep(Math.min(gifDuration + 500, 9500));
+  await sleep(Math.min(gifDuration + 300, 5500));
   try { await spinMsg.delete(); } catch { /* ignore */ }
 
   await channel.send({

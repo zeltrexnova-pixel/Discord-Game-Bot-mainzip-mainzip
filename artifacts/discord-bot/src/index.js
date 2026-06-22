@@ -9,6 +9,9 @@ const __dirname = dirname(__filename);
 
 const PREFIX = '-';
 
+// Commands that work WITHOUT the - prefix (admin commands)
+const NO_PREFIX_CMDS = new Set(['حذف', 'اسكت', 'تكلم', 'سجن', 'اعفاء']);
+
 export const client = new Client({
   intents: [
     GatewayIntentBits.Guilds,
@@ -38,17 +41,7 @@ for (const file of commandFiles) {
   }
 }
 
-client.on('messageCreate', async message => {
-  if (message.author.bot) return;
-  if (!message.content.startsWith(PREFIX)) return;
-
-  const args = message.content.slice(PREFIX.length).trim().split(/\s+/);
-  const commandName = args.shift().toLowerCase();
-
-  const command = client.commands.get(commandName);
-  if (!command) return;
-
-  // Cooldown check
+async function runCommand(command, message, args) {
   if (!client.cooldowns.has(command.name)) client.cooldowns.set(command.name, new Collection());
   const timestamps = client.cooldowns.get(command.name);
   const cooldownAmount = (command.cooldown ?? 3) * 1000;
@@ -69,6 +62,32 @@ client.on('messageCreate', async message => {
     console.error(`[${command.name}] Error:`, err);
     message.reply({ embeds: [{ color: 0xFF6B6B, description: '❌ حدث خطأ أثناء تنفيذ الأمر.' }] }).catch(() => {});
   }
+}
+
+client.on('messageCreate', async message => {
+  if (message.author.bot) return;
+
+  const content = message.content.trim();
+
+  // ── Prefixed commands (-أمر) ──
+  if (content.startsWith(PREFIX)) {
+    const args = content.slice(PREFIX.length).trim().split(/\s+/);
+    const commandName = args.shift().toLowerCase();
+    const command = client.commands.get(commandName);
+    if (!command) return;
+    await runCommand(command, message, args);
+    return;
+  }
+
+  // ── No-prefix admin commands (حذف، اسكت، تكلم، سجن، اعفاء) ──
+  const words = content.split(/\s+/);
+  const firstWord = words[0];
+  if (NO_PREFIX_CMDS.has(firstWord)) {
+    const command = client.commands.get(firstWord);
+    if (!command) return;
+    const args = words.slice(1);
+    await runCommand(command, message, args);
+  }
 });
 
 client.once('ready', c => {
@@ -82,7 +101,6 @@ function setActivity(c) {
   } catch {}
 }
 
-// ─── نظام عدم الانقطاع ───────────────────────────────────────────
 client.on('disconnect', () => {
   console.warn('⚠️ البوت انقطع! جارٍ إعادة الاتصال...');
   reconnect();
