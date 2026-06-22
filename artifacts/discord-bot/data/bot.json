@@ -4,10 +4,10 @@
       "user_id": "971772264016146542",
       "guild_id": "1518195207110135858",
       "username": "dolljno",
-      "points": 2017,
-      "wins": 25,
+      "points": 2018,
+      "wins": 26,
       "losses": 1,
-      "games_played": 26,
+      "games_played": 27,
       "daily_claimed": 0,
       "last_daily": null,
       "created_at": "2026-06-21T10:38:17.730Z"
@@ -275,6 +275,13 @@
       "amount": 1,
       "reason": "حجرة ورقة مقص - win",
       "created_at": "2026-06-22T07:40:13.458Z"
+    },
+    {
+      "user_id": "971772264016146542",
+      "guild_id": "1518195207110135858",
+      "amount": 1,
+      "reason": "اسرع - win",
+      "created_at": "2026-06-22T08:05:55.834Z"
     }
   ],
   "game_history": [
@@ -525,6 +532,15 @@
       "result": "win",
       "points_change": 1,
       "created_at": "2026-06-22T07:40:13.458Z"
+    },
+    {
+      "user_id": "971772264016146542",
+      "guild_id": "1518195207110135858",
+      "game": "اسرع",
+      "result": "win",
+      "points_change": 1,
+      "created_at": "2026-06-22T08:05:55.825Z"
     }
-  ]
+  ],
+  "prisoners": {}
 }

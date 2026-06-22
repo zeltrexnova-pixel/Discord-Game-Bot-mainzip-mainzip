@@ -69,6 +69,17 @@ client.on('messageCreate', async message => {
 
   const content = message.content.trim();
 
+  // ── Flamingo reaction when bot is mentioned ──
+  if (message.mentions.has(client.user)) {
+    message.react('🦩').catch(() => {});
+  }
+
+  // ── Flamingo reaction for lone dot ──
+  if (/^\.*$/.test(content) && content.length > 0) {
+    message.react('🦩').catch(() => {});
+    return;
+  }
+
   // ── Prefixed commands (-أمر) ──
   if (content.startsWith(PREFIX)) {
     const args = content.slice(PREFIX.length).trim().split(/\s+/);
